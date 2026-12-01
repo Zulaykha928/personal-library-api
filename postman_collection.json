@@ -1,0 +1,139 @@
+{
+  "info": {
+    "name": "Personal Library API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8000"
+    },
+    {
+      "key": "book_id",
+      "value": "1"
+    }
+  ],
+  "item": [
+    {
+      "name": "Create book",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/books/",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"1984\",\n  \"author\": \"George Orwell\",\n  \"year\": 1949\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.collectionVariables.set(\"book_id\", pm.response.json().id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "List books",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/books/"
+      }
+    },
+    {
+      "name": "Get book",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/books/{{book_id}}"
+      }
+    },
+    {
+      "name": "Update book",
+      "request": {
+        "method": "PUT",
+        "url": "{{base_url}}/books/{{book_id}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"1984\",\n  \"author\": \"George Orwell\",\n  \"year\": 1950\n}"
+        }
+      }
+    },
+    {
+      "name": "Search author",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/books/author/Orwell"
+      }
+    },
+    {
+      "name": "Year range",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/books/year/1900/2000"
+      }
+    },
+    {
+      "name": "Pagination",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/books/?skip=0&limit=2"
+      }
+    },
+    {
+      "name": "Invalid year",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/books/",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Invalid\",\n  \"author\": \"Test\",\n  \"year\": 1700\n}"
+        }
+      }
+    },
+    {
+      "name": "Upload cover",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/books/{{book_id}}/cover",
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Delete book",
+      "request": {
+        "method": "DELETE",
+        "url": "{{base_url}}/books/{{book_id}}"
+      }
+    }
+  ]
+}
